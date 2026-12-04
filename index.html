@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coba pencet tombolnya</title>
+<style>
+  :root {
+    --bg: #fff;
+    --text: #e0709a;
+    --heart: #ff7aa8;
+    --btn: #f0568a;
+    --btn-text: #fff;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  :root:not([data-theme="light"]) { color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a0f15; --text: #ff9cc0; --heart: #ff7aa8; --btn: #f0568a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] { --bg: #1a0f15; --text: #ff9cc0; color-scheme: dark; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; background: var(--bg); overflow: hidden;
+    font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; }
+  main { height: 100%; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 28px; padding: 24px; text-align: center; position: relative; z-index: 2; }
+  #msg { color: var(--text); font-size: clamp(20px, 5vw, 30px); max-width: 520px; line-height: 1.4;
+    transition: opacity .25s; }
+  button { background: var(--btn); color: var(--btn-text); border: 0; border-radius: 999px;
+    padding: 12px 28px; font: inherit; font-size: 16px; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(240, 86, 138, .35); transition: transform .15s; }
+  button:active { transform: scale(.94); }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .heart { position: fixed; bottom: -60px; color: var(--heart); pointer-events: none; z-index: 1;
+    animation: rise linear forwards; will-change: transform, opacity; }
+  @keyframes rise {
+    0% { transform: translateY(0) translateX(0) rotate(0); opacity: 0; }
+    10% { opacity: .9; }
+    100% { transform: translateY(-115vh) translateX(var(--dx)) rotate(var(--rot)); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .heart { animation-duration: 8s !important; } }
+</style>
+</head>
+<body>
+<main>
+  <p id="msg">coba pencet tombol dibawah ini 🧡</p>
+  <button id="btn" type="button">pencet aku</button>
+</main>
+
+<script>
+// Ubah pesan di sini sesuai keinginanmu
+const MESSAGES = [
+  "sayanggggggg, aku sayang kamu ❤️",
+  "semangat kerjanya yaaaa, semangatt kuliahnyaaaa dan semangat kerjain tugasnyaa",
+  "Memetik mawar di pinggir taman,
+Hati-hati jangan sampai kena duri.
+Aku gak butuh peta buat cari tujuan,
+Karena arah pulangku selalu ke kamu lagi. asekkkkkk 🥰",
+  "muawhhehehhehe ☀️",
+  "love u moreeee 💕"
+];
+let idx = 0;
+const msg = document.getElementById("msg");
+
+function spawn(x) {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = "❤";
+  const size = 14 + Math.random() * 38;
+  h.style.fontSize = size + "px";
+  h.style.left = (x ?? Math.random() * 100) + (x == null ? "vw" : "px");
+  const dur = 6 + Math.random() * 6;
+  h.style.animationDuration = dur + "s";
+  h.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+  h.style.setProperty("--rot", (Math.random() * 60 - 30) + "deg");
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), dur * 1000);
+}
+
+// Hati melayang terus-menerus
+setInterval(() => spawn(), 550);
+for (let i = 0; i < 8; i++) setTimeout(() => spawn(), i * 200);
+
+// Klik tombol: ganti pesan dan hujan hati
+document.getElementById("btn").addEventListener("click", () => {
+  msg.style.opacity = 0;
+  setTimeout(() => {
+    msg.textContent = MESSAGES[idx % MESSAGES.length];
+    idx++;
+    msg.style.opacity = 1;
+  }, 200);
+  for (let i = 0; i < 22; i++) setTimeout(() => spawn(Math.random() * window.innerWidth), i * 40);
+});
+</script>
+</body>
+</html>
