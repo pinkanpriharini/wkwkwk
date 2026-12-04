@@ -30,7 +30,7 @@
   main { height: 100%; display: flex; flex-direction: column; align-items: center;
     justify-content: center; gap: 28px; padding: 24px; text-align: center; position: relative; z-index: 2; }
   #msg { color: var(--text); font-size: clamp(20px, 5vw, 30px); max-width: 520px; line-height: 1.4;
-    transition: opacity .25s; }
+    transition: opacity .25s; white-space: pre-line; }
   button { background: var(--btn); color: var(--btn-text); border: 0; border-radius: 999px;
     padding: 12px 28px; font: inherit; font-size: 16px; cursor: pointer;
     box-shadow: 0 6px 18px rgba(240, 86, 138, .35); transition: transform .15s; }
@@ -57,10 +57,10 @@
 const MESSAGES = [
   "sayanggggggg, aku sayang kamu ❤️",
   "semangat kerjanya yaaaa, semangatt kuliahnyaaaa dan semangat kerjain tugasnyaa",
-  "Memetik mawar di pinggir taman,
+  `Memetik mawar di pinggir taman,
 Hati-hati jangan sampai kena duri.
 Aku gak butuh peta buat cari tujuan,
-Karena arah pulangku selalu ke kamu lagi. asekkkkkk 🥰",
+Karena arah pulangku selalu ke kamu lagi. asekkkkkk 🥰`,
   "muawhhehehhehe ☀️",
   "love u moreeee 💕"
 ];
